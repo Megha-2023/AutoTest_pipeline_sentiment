@@ -1,0 +1,45 @@
+services:
+  # Launch api container - 1
+  api:
+    image: datascientest/fastapi:1.0.0
+    ports:
+      - "8001:8000"
+  
+  # Launch Authenticate test container - 2
+  test-auth:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/app/logs
+    command: python /app/tests/test_authentication.py
+    depends_on:
+      - api
+  
+  # Launch Authorization test container - 3
+  test-perms:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/app/logs
+    command: python /app/tests/test_authorization.py
+    depends_on:
+      - api
+  
+  # Launch Content test container - 4
+  test-cont:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/app/logs
+    command: python /app/tests/test_content.py
+    depends_on:
+      - api

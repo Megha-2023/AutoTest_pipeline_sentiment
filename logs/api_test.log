@@ -1,0 +1,181 @@
+----NEW DOCKER COMPOSE-----
+
+====================================
+    Content Test: life is beautiful
+====================================
+User: 'alice'
+endpoint: v1/sentiment
+expected score: postitive
+actual score = None
+==> FAILURE
+
+====================================
+    Content Test: life is beautiful
+====================================
+User: 'alice'
+endpoint: v2/sentiment
+expected score: postitive
+actual score = None
+==> FAILURE
+
+====================================
+    Content Test: that sucks
+====================================
+User: 'alice'
+endpoint: v1/sentiment
+expected score: negative
+actual score = None
+==> FAILURE
+
+====================================
+    Content Test: that sucks
+====================================
+User: 'alice'
+endpoint: v2/sentiment
+expected score: negative
+actual score = None
+==> FAILURE
+
+====================================
+    Authorization Test: v1
+====================================
+User: alice
+endpoint: v1/sentiment
+expected result = 200
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+====================================
+    Authorization Test: v2
+====================================
+User: alice
+endpoint: v2/sentiment
+expected result = 200
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+====================================
+    Authorization Test: v1
+====================================
+User: bob
+endpoint: v1/sentiment
+expected result = 200
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+====================================
+    Authorization Test: v2
+====================================
+User: bob
+endpoint: v2/sentiment
+expected result = 403
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+========================================
+    Authentication Test User alice
+========================================
+request done at '/permissions'
+expected result = 200
+actual result = CONNECTION_ERROR
+message = Authentication Failed
+==> FAILURE
+
+========================================
+    Authentication Test User clementine
+========================================
+request done at '/permissions'
+expected result = 200
+actual result = CONNECTION_ERROR
+message = Authentication Failed
+==> FAILURE
+
+========================================
+    Authentication Test User alice
+========================================
+request done at '/permissions'
+expected result = 200
+actual result = CONNECTION_ERROR
+message = Authentication Failed
+==> FAILURE
+
+========================================
+    Authentication Test User clementine
+========================================
+request done at '/permissions'
+expected result = 200
+actual result = CONNECTION_ERROR
+message = Authentication Failed
+==> FAILURE
+
+====================================
+    Content Test: life is beautiful
+====================================
+User: 'alice'
+endpoint: v1/sentiment
+expected score: postitive
+actual score = None
+==> FAILURE
+
+====================================
+    Content Test: life is beautiful
+====================================
+User: 'alice'
+endpoint: v2/sentiment
+expected score: postitive
+actual score = None
+==> FAILURE
+
+====================================
+    Content Test: that sucks
+====================================
+User: 'alice'
+endpoint: v1/sentiment
+expected score: negative
+actual score = None
+==> FAILURE
+
+====================================
+    Content Test: that sucks
+====================================
+User: 'alice'
+endpoint: v2/sentiment
+expected score: negative
+actual score = None
+==> FAILURE
+
+====================================
+    Authorization Test: v1
+====================================
+User: alice
+endpoint: v1/sentiment
+expected result = 200
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+====================================
+    Authorization Test: v2
+====================================
+User: alice
+endpoint: v2/sentiment
+expected result = 200
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+====================================
+    Authorization Test: v1
+====================================
+User: bob
+endpoint: v1/sentiment
+expected result = 200
+actual result = CONNECTION_ERROR
+==> FAILURE
+
+====================================
+    Authorization Test: v2
+====================================
+User: bob
+endpoint: v2/sentiment
+expected result = 403
+actual result = CONNECTION_ERROR
+==> FAILURE
